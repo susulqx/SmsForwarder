@@ -28,7 +28,21 @@ jobs:
           distribution: 'zulu'
           java-version: '11'
           java-package: jdk
-      # 打包debug（fork 无法获取上游签名密钥）
+      # 生成调试用 keystore
+      - name: Generate debug keystore
+        run: |
+          mkdir -p keystore
+          keytool -genkey -v \
+            -keystore keystore/debug.keystore \
+            -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug, O=SmsForwarder, C=CN" \
+            -storepass android -keypass android
+          echo "keyAlias=androiddebugkey" > keystore/keystore.properties
+          echo "keyPassword=android" >> keystore/keystore.properties
+          echo "storeFile=keystore/debug.keystore" >> keystore/keystore.properties
+          echo "storePassword=android" >> keystore/keystore.properties
+      # 打包debug
       - name: Build with Gradle
         run: bash ./gradlew assembleDebug
       # 上传 APK 为 artifact
