@@ -26,7 +26,7 @@ ext.enableXaop = gradle.startParameter.taskNames.any { name ->
 println "[XAOP] enable = ${enableXaop}, tasks = ${gradle.startParameter.taskNames}"
 
 def keyProps = new Properties()
-def keyPropsFile = rootProject.file('keystore/keystore.properties')
+def keyPropsFile = rootProject.file('app/keystore/keystore.properties')
 if (keyPropsFile.exists()) {
     keyProps.load(new FileInputStream(keyPropsFile))
 }
