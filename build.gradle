@@ -26,6 +26,7 @@ allprojects {
         google()
         mavenCentral()
         maven { url "https://jitpack.io" }
+        maven { url 'https://maven.aliyun.com/repository/public' }
     }
 
     // 将构建文件统一输出到项目根目录下的 build 文件夹
