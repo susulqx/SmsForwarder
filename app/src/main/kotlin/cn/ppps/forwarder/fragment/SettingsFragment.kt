@@ -989,6 +989,21 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
             layoutOptional.visibility = if (isChecked) View.VISIBLE else View.GONE
             layoutDelay.visibility = if (isChecked) View.VISIBLE else View.GONE
             SettingUtils.enableSmsAutoDelete = isChecked
+
+            // 开启自��删除时，检查是否为默认短信应用
+            if (isChecked) {
+                val context = XUtil.getContext()
+                val defaultSmsApp = android.provider.Telephony.Sms.getDefaultSmsPackage(context)
+                if (defaultSmsApp != context.packageName) {
+                    try {
+                        val intent = android.content.Intent(android.provider.Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
+                        intent.putExtra(android.provider.Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, context.packageName)
+                        startActivity(intent)
+                    } catch (e: Exception) {
+                        Log.e("SettingsFragment", "Failed to open SMS default app picker: ${e.message}")
+                    }
+                }
+            }
         }
 
         scbOnSuccess.isChecked = SettingUtils.smsAutoDeleteOnSuccess
